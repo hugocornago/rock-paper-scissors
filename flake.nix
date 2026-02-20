@@ -10,7 +10,7 @@
       systems = ["x86_64-linux" "x86_64-darwin"];
       perSystem = {pkgs, ...}: {
         devShells.default = pkgs.mkShell {
-          nativeBuildInputs = with pkgs; [];
+          nativeBuildInputs = with pkgs; [nodejs];
         };
       };
     };
