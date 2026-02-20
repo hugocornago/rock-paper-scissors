@@ -17,5 +17,21 @@ function getComputerChoice() {
 	}
 }
 
+function getHumanChoice() {
+	let userPrompt = prompt(
+		"Choose your action: (paper, rock, scissors)", Actions.Rock
+	).toLowerCase();
 
-console.log(getComputerChoice())
+	if (userPrompt == Actions.Rock) {
+		return Actions.Rock;
+	} else if (userPrompt == Actions.Paper) {
+		return Actions.Paper;
+	} else if (userPrompt == Actions.Scissors) {
+		return Actions.Scissors;
+	} else {
+		console.error("Player choose an invalid action: " + userPrompt)
+	}
+}
+
+console.log("Human choose: " + getHumanChoice())
+console.log("Computer choose: " + getComputerChoice())
