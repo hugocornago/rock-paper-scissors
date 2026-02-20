@@ -33,5 +33,42 @@ function getHumanChoice() {
 	}
 }
 
-console.log("Human choose: " + getHumanChoice())
-console.log("Computer choose: " + getComputerChoice())
+const RoundResult = {
+	Victory: "victory",
+	Draw: "draw",
+	Lose: "lose",
+}
+
+function playRound(humanChoice, computerChoice) {
+	if (humanChoice == computerChoice) {
+		console.log("It's a Draw! You both choose " + humanChoice)
+		return RoundResult.Draw
+	}
+	else if (
+			 (humanChoice == Actions.Paper		&& computerChoice == Actions.Rock)
+		|| (humanChoice == Actions.Rock			&& computerChoice == Actions.Scissors)
+		|| (humanChoice == Actions.Scissors && computerChoice == Actions.Paper)
+	) {
+		score.human += 1;
+		console.log("You Win! " + humanChoice + " beats " + computerChoice + "!")
+		return RoundResult.Victory
+	}
+	else {
+		score.computer += 1;
+		console.log("You Lose! " + humanChoice + " loses against " + computerChoice + "!")
+		return RoundResult.Lose
+	}
+}
+
+let score = {
+	human: 0,
+	computer: 0
+}
+
+let human = getHumanChoice()
+let computer = getComputerChoice()
+
+console.log("Human choose: " + human)
+console.log("Computer choose: " + computer)
+
+playRound(human, computer)
