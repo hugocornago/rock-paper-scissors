@@ -39,7 +39,7 @@ const RoundResult = {
 	Lose: "lose",
 }
 
-function playRound(humanChoice, computerChoice) {
+function playRound(score, humanChoice, computerChoice) {
 	if (humanChoice == computerChoice) {
 		console.log("It's a Draw! You both choose " + humanChoice)
 		return RoundResult.Draw
@@ -60,15 +60,26 @@ function playRound(humanChoice, computerChoice) {
 	}
 }
 
-let score = {
-	human: 0,
-	computer: 0
+function playGame() {
+	let score = {
+		human: 0,
+		computer: 0
+	}
+
+	let iterations = 0;
+
+	while (iterations++ < 5) {
+		let human = getHumanChoice()
+		let computer = getComputerChoice()
+
+		console.log("Human choose: " + human)
+		console.log("Computer choose: " + computer)
+
+		playRound(score, human, computer)
+	}
+
+	console.log("Computer points: " + score.computer)
+	console.log("Human points: " + score.human)
 }
 
-let human = getHumanChoice()
-let computer = getComputerChoice()
-
-console.log("Human choose: " + human)
-console.log("Computer choose: " + computer)
-
-playRound(human, computer)
+playGame()
